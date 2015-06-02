@@ -1,6 +1,18 @@
 CoreOS automatically restart nodes when security updates are available.  Initially, this caused [major problems](https://github.com/couchbaselabs/couchbase-server-docker/issues/2) with the way Couchbase Server was being spawned by the scripts used in this blog post.  Those issues are now fixed, but it's always possible new issues might arise.
 
-To play it safe, if you want to prevent CoreOS from restarting itself:
+Here's how to disable auto-updates:
+
+```
+sudo systemctl stop update-engine.service
+```
+
+To re-enable:
+
+```
+sudo systemctl start update-engine.service
+```
+
+Alternatively, this can also be done via modifying the CloudFormation template:
 
 * Shut down your existing cluster via CloudFormation (if you have data already, then please post a comment to this blog post asking for help)
 * Make a copy of the [default CloudFormation template](http://tleyden-misc.s3.amazonaws.com/couchbase-coreos/sync_gateway.template) and save it on an S3 bucket.
